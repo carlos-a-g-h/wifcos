@@ -61,6 +61,6 @@ else
 	sudo apt.get install -yy sbsigntool
 fi
 
-sbverify --list "$PKG_DIR"/systemd-boot/"$TARGET_DEB2" > "$PKG_DIR"/systemd-boot/"$TARGET_DEB2"".sbverify.txt"
+sbverify --list "$PKG_DIR"/systemd-boot/"$DEST_DEB2" > "$PKG_DIR"/systemd-boot/"$DEST_DEB2"".sbverify.txt"
 
 rm -rfv "$TMPDIR"
