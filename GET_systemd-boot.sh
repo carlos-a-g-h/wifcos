@@ -13,13 +13,13 @@ NAME_DEB1=$(awk '/NAME_DEB1/ {print $NF}' "$SRC_FILE")
 URL_DEB1=$(awk '/URL_DEB1/ {print $NF}' "$SRC_FILE")
 SHA256_DEB1=$(awk '/SHA256_DEB1/ {print $NF}' "$SRC_FILE")
 TARGET_DEB1=$(awk '/TARGET_DEB1/ {print $NF}' "$SRC_FILE")
-TARGET_DEB1_TEST=$(awk '/TARGET_DEB1_TEST/ {print $NF}' "$SRC_FILE")
+DEST_DEB1=$(awk '/DEST_DEB1/ {print $NF}' "$SRC_FILE")
 
 NAME_DEB2=$(awk '/NAME_DEB2/ {print $NF}' "$SRC_FILE")
 URL_DEB2=$(awk '/URL_DEB2/ {print $NF}' "$SRC_FILE")
 SHA256_DEB2=$(awk '/SHA256_DEB2/ {print $NF}' "$SRC_FILE")
 TARGET_DEB2=$(awk '/TARGET_DEB2/ {print $NF}' "$SRC_FILE")
-TARGET_DEB1_TEST=$(awk '/TARGET_DEB2_TEST/ {print $NF}' "$SRC_FILE")
+DEST_DEB2=$(awk '/DEST_DEB2/ {print $NF}' "$SRC_FILE")
 
 mkdir -vp "$TMPDIR"
 
@@ -42,8 +42,8 @@ TARGET_DEB2_PATH=$(find "$TMPDIR"/deb2 -name "$TARGET_DEB2")
 
 mkdir -vp "$PKG_DIR"/systemd-boot
 
-cp -v "$TARGET_DEB1_PATH" "$PKG_DIR"/systemd-boot
-cp -v "$TARGET_DEB2_PATH" "$PKG_DIR"/systemd-boot
+cp -v "$TARGET_DEB1_PATH" "$PKG_DIR"/systemd-boot/"$DEST_DEB1"
+cp -v "$TARGET_DEB2_PATH" "$PKG_DIR"/systemd-boot/"$DEST_DEB2"
 
 cp -v "$SRC_FILE" "$PKG_DIR"
 
